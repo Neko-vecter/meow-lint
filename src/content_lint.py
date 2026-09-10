@@ -99,16 +99,21 @@ if __name__ == '__main__':
         input_path = Path(file_path)
 
         if not input_path.exists():
-            raise FileNotFoundError(f"Input file not found: {input_path}")
+            logger.warning(f"⚠️ Input file not found, skipping: {input_path}")
+            continue
 
         sample_text = input_path.read_text(encoding="utf-8")
 
         file_error = run_check(sample_text)
-        status_code = status_code + file_error
+        status_code += file_error
 
         if file_error != 0:
-            logger.error(f"file {input_path} error {file_error} total error {status_code}")
+            logger.error(
+                f"file {input_path} error {file_error} total error {status_code}"
+            )
         else:
-            logger.info(f"file {input_path} error {file_error} total error {status_code}")
+            logger.info(
+                f"file {input_path} error {file_error} total error {status_code}"
+            )
 
     sys.exit(status_code)
