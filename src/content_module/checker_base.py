@@ -1,5 +1,6 @@
 import re
 from registry import checker
+from fnmatch import fnmatchcase
 
 @checker.define_rule
 def check_invalid_title_format(block):
@@ -123,11 +124,12 @@ def check_forbidden_jsx_imports(block):
     stripped = line.lstrip()
     leading_spaces = len(line) - len(stripped)
 
-    # 允许的 import 模块
+    # allow module list
     allow_modules = {
         "@theme/Tabs",
         "@theme/TabItem",
         "@theme/DocCardList",
+        "@neko_vecter/*",
     }
 
     # import xxx from "..."
@@ -137,7 +139,8 @@ def check_forbidden_jsx_imports(block):
     )
     if m:
         module = m.group(2)
-        if module in allow_modules:
+
+        if any(fnmatchcase(module, pattern) for pattern in allow_modules):
             return None
 
         col = leading_spaces + 1
